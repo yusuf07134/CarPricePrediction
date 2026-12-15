@@ -158,7 +158,7 @@ Predictions are expressed in the original dataset currency.
 - Dataset: Vehicle Dataset
 - Author: Nehal Birla and collaborators
 - Platform: Kaggle
-- Source: https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset
+- Source: https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho
 
 ### Data License
 

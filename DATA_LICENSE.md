@@ -6,7 +6,7 @@
 - Author: Nehal Birla and collaborators
 - Platform: Kaggle
 - Original file: CAR DETAILS FROM CAR DEKHO.csv
-- Source: https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset
+- Source: https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho
 
 ## Applicable Licenses
 
