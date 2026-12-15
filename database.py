@@ -53,6 +53,31 @@ def load_cleaned_data(password=None):
 
     return df
 
+def save_prediction(name, year, km_driven, fuel,
+                    seller_type, transmission, owner,
+                    predicted_price):
+
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                INSERT INTO predictions (
+                    name, year, km_driven, fuel,
+                    seller_type, transmission, owner,
+                    predicted_price
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+            """, (
+                name, int(year), int(km_driven), fuel,
+                seller_type, transmission, owner,
+                float(predicted_price)
+            ))
+
+        connection.commit()
+
+    finally:
+        connection.close()
 
 
 

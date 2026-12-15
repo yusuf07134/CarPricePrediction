@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 from pathlib import Path
+from database import load_cleaned_data, save_prediction
 
 # Sayfa ayarlari
 st.set_page_config(
@@ -13,7 +14,7 @@ st.set_page_config(
 # Veri setini ve modeli yukle
 @st.cache_data
 def load_data():
-    return pd.read_csv("cleaned_cars.csv")
+   return load_cleaned_data() 
 
 @st.cache_resource
 def load_model():
@@ -112,6 +113,11 @@ with tab1:
         }])
 
         prediction = model.predict(car)[0]
+        save_prediction(
+        name, year, km_driven, fuel,
+        seller_type, transmission, owner,
+        prediction
+        )
 
         st.success("Fiyat tahmini tamamlandı!")
 
