@@ -19,6 +19,9 @@ machine learning, and an interactive Streamlit web interface.
 - Scikit-learn
 - Joblib
 - Streamlit
+- Docker
+- Docker Compose
+- Linux (Ubuntu)
 
 ## Dataset
 
@@ -38,6 +41,12 @@ machine learning, and an interactive Streamlit web interface.
 - Hyperparameter optimization
 - Command-line price prediction
 - Interactive web application
+- Docker-based application deployment
+- Multi-container architecture with Docker Compose
+- Automatic PostgreSQL database initialization
+- Automatic dataset import
+- Automatic machine learning model training
+- Environment variable-based database configuration
 
 ## Machine Learning Models
 
@@ -76,8 +85,101 @@ The project includes six visualizations:
 | price_prediction.py | Command-line prediction |
 | app.py | Streamlit web application |
 | requirements.txt | Python dependencies |
+| Dockerfile | Application container configuration |
+| docker-compose.yml | PostgreSQL and application orchestration |
+| .dockerignore | Docker build exclusions |
+| .env.example | Environment variable template |
+| start.sh | Automatic model training and application startup |
+| init-db/01-init.sql | Automatic database initialization |
+| init-db/cars.csv | Dataset for automatic database import |
+## Running with Docker (Recommended)
 
-## Installation
+### Prerequisites
+
+- Docker Engine or Docker Desktop
+- Docker Compose
+- Git
+
+### Step 1: Configure Environment Variables
+
+Create a `.env` file by copying `.env.example`.
+
+On Linux:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open the `.env` file and replace the example password
+with your own PostgreSQL password.
+
+### Step 2: Build and Start the Containers
+
+```bash
+docker compose up -d --build
+```
+
+Docker automatically:
+
+- Creates the PostgreSQL container.
+- Creates the application container.
+- Initializes the database on the first startup.
+- Imports 4,340 vehicle records.
+- Loads and cleans the dataset.
+- Trains and optimizes the machine learning model if missing.
+- Starts the Streamlit web application.
+
+The first startup may take several minutes because
+the machine learning model is trained automatically.
+
+### Step 3: Access the Application
+
+Open the following address in your browser:
+
+http://localhost:8501
+
+### Step 4: Check Running Containers
+
+```bash
+docker compose ps
+```
+
+### Step 5: View Application Logs
+
+```bash
+docker compose logs -f app
+```
+
+### Step 6: Stop the Application
+
+```bash
+docker compose down
+```
+
+The PostgreSQL data is preserved using a Docker volume.
+
+## Docker Architecture
+
+The project consists of two Docker containers:
+
+- car_price_postgres: PostgreSQL 17 database server.
+- car_price_app: Python, machine learning and Streamlit application.
+
+The containers communicate through the Docker Compose network.
+
+The application uses port 8501, while PostgreSQL is
+accessible from the host through port 5433.
+
+Database credentials are configured using environment
+variables and are not stored directly in the source code.
+
+## Manual Installation (Alternative)
 
 Create a virtual environment:
 
@@ -114,9 +216,11 @@ Enter your PostgreSQL password when prompted.
 
 Expected number of records: 4,340.
 
-The machine learning model and Streamlit application
-use the cleaned CSV dataset directly, so PostgreSQL
-is not required to run the prediction application.
+The model optimization process retrieves and cleans
+vehicle records directly from the PostgreSQL database.
+
+The Docker configuration automates database initialization,
+model training and application startup.
 
 ### Running the Project
 

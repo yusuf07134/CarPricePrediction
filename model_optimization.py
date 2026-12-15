@@ -1,5 +1,6 @@
 import pandas as pd
 import joblib
+from database import load_cleaned_data
 
 from sklearn.model_selection import train_test_split, RandomizedSearchCV
 from sklearn.preprocessing import OneHotEncoder
@@ -8,8 +9,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 
-# Temizlenmis veri setini oku
-df = pd.read_csv("cleaned_cars.csv")
+# Verileri dogrudan PostgreSQL veritabanindan cek
+df = load_cleaned_data()
+
+print("PostgreSQL'den alinan temiz kayit sayisi:", len(df))
 
 # Bagimli ve bagimsiz degiskenler
 X = df.drop(columns=["selling_price"])

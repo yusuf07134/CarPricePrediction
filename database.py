@@ -1,25 +1,75 @@
+
+import os
 import psycopg2
 from getpass import getpass
+import pandas as pd
 
-try:
-    connection = psycopg2.connect(
-        host="127.0.0.1",
-        database="car_price_db",
-        user="postgres",
-        password=getpass("PostgreSQL sifreniz: "),
-        port=5432
+
+def get_connection(password=None):
+
+    if password is None:
+        password = os.getenv("DB_PASSWORD")
+
+    if password is None:
+        password = getpass("PostgreSQL sifreniz: ")
+
+    return psycopg2.connect(
+        host=os.getenv("DB_HOST", "127.0.0.1"),
+        database=os.getenv("DB_NAME", "car_price_db"),
+        user=os.getenv("DB_USER", "postgres"),
+        password=password,
+        port=int(os.getenv("DB_PORT", "5433"))
     )
 
-    cursor = connection.cursor()
+def load_cleaned_data(password=None):
 
-    cursor.execute("SELECT COUNT(*) FROM cars;")
-    result = cursor.fetchone()
+    connection = get_connection(password)
 
-    print("Veritabani baglantisi basarili!")
-    print("Toplam arac sayisi:", result[0])
+    try:
+        with connection.cursor() as cursor:
 
-    cursor.close()
-    connection.close()
+            cursor.execute("""
+                SELECT name, year, selling_price,
+                       km_driven, fuel, seller_type,
+                       transmission, owner
+                FROM cars;
+            """)
 
-except Exception as error:
-    print("Baglanti hatasi:", error)
+            columns = [desc[0] for desc in cursor.description]
+
+            df = pd.DataFrame(
+                cursor.fetchall(),
+                columns=columns
+            )
+
+    finally:
+        connection.close()
+
+    df["selling_price"] = pd.to_numeric(df["selling_price"])
+
+    df = df.drop_duplicates()
+    df = df.dropna()
+    df = df.reset_index(drop=True)
+
+    return df
+
+
+
+
+if __name__ == "__main__":
+
+    try:
+        connection = get_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("SELECT COUNT(*) FROM cars;")
+        result = cursor.fetchone()
+
+        print("Veritabani baglantisi basarili!")
+        print("Toplam arac sayisi:", result[0])
+
+        cursor.close()
+        connection.close()
+
+    except Exception as error:
+        print("Baglanti hatasi:", error)
