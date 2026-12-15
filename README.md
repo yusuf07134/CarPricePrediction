@@ -96,6 +96,29 @@ Install the required libraries:
 ```bash
 python -m pip install -r requirements.txt
 ```
+### PostgreSQL Database Setup
+
+1. Install PostgreSQL and pgAdmin.
+2. Create a database named `car_price_db`.
+3. Open the Query Tool in pgAdmin.
+4. Execute the SQL statements in `database_setup.sql`.
+5. Import `cars.csv` into the `cars` table.
+6. Select CSV format and enable the Header option.
+7. Verify the database connection:
+
+```bash
+python database.py
+```
+
+Enter your PostgreSQL password when prompted.
+
+Expected number of records: 4,340.
+
+The machine learning model and Streamlit application
+use the cleaned CSV dataset directly, so PostgreSQL
+is not required to run the prediction application.
+
+### Running the Project
 
 Generate the visualizations:
 
